@@ -1,6 +1,6 @@
 /* LUMEN OS — service worker (offline support)
    Bump CACHE when you change any file so installed copies update. */
-const CACHE = 'lumen-os-v1.0.0';
+const CACHE = 'lumen-os-v1.1.0';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];
 
 self.addEventListener('install', (e) => {

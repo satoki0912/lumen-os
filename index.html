@@ -616,6 +616,146 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
 .xs-tabs .ibtn { width: 26px; height: 26px; }
 
 </style>
+  <style>
+/* ===== shared additions ===== */
+.app-tile .glyph { font-size: 52%; font-weight: 600; line-height: 1; color: #f6f2ea; }
+.start-apps { grid-template-columns: repeat(4, 1fr); max-height: 300px; overflow-y: auto; }
+.start { width: 460px; }
+iframe.web-app { flex: 1; width: 100%; border: 0; background: #000; display: block; }
+.win.webapp .win-body { background: #000; }
+.st-missing { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--ink-2); background: var(--surface); padding: 30px; text-align: center; }
+
+/* ===== Prism ===== */
+.st { display: flex; height: 100%; min-height: 0; }
+.st-nav { width: 210px; flex: none; padding: 14px 10px; border-right: 1px solid var(--line); background: var(--surface-2); display: flex; flex-direction: column; gap: 2px; overflow: auto; }
+.st-brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 20px; font-weight: 300; letter-spacing: .38em; font-size: 14px; }
+.st-mark { width: 22px; height: 22px; color: var(--accent); }
+.st-main { flex: 1; overflow: auto; padding: 24px 28px 40px; position: relative; }
+.st-title { margin: 0 0 18px; font-weight: 400; font-size: 22px; }
+.st-hero { position: relative; overflow: hidden; border-radius: 16px; min-height: 230px; padding: 30px 34px; color: #f3efe7; cursor: pointer; display: flex; align-items: flex-end; }
+.st-hero::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); pointer-events: none; }
+.st-hero-t { position: relative; z-index: 1; max-width: 60%; }
+.st-kicker { font-size: 11.5px; letter-spacing: .16em; opacity: .7; text-transform: uppercase; }
+.st-hero h2 { font-size: 30px; font-weight: 300; margin: 8px 0 6px; letter-spacing: .01em; }
+.st-hero p { margin: 0 0 18px; opacity: .8; }
+.st-hero-art { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); width: 170px; height: 170px; color: rgba(243, 239, 231, .9); }
+.st-hero-art svg { stroke-width: .9; }
+.st-stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.5), transparent), radial-gradient(1.2px 1.2px at 55% 70%, rgba(255,255,255,.45), transparent), radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,.4), transparent), radial-gradient(1px 1px at 35% 85%, rgba(255,255,255,.35), transparent), radial-gradient(1px 1px at 92% 45%, rgba(255,255,255,.5), transparent); pointer-events: none; }
+.st-sec { margin-top: 30px; }
+.st-sec h3 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--ink-3); letter-spacing: .04em; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.st-card { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); cursor: pointer; transition: border-color .15s, transform .15s; }
+.st-card:hover { border-color: var(--line-2); transform: translateY(-1px); }
+.st-card .app-tile { border-radius: 14px; }
+.st-card-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.st-card-t .nm { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-card-t .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-get { height: 28px; min-width: 64px; padding: 0 14px; border-radius: 14px; border: 0; background: var(--surface-3); color: var(--accent); font-weight: 600; font-size: 12.5px; cursor: pointer; flex: none; transition: background .15s; }
+.st-get:hover { background: var(--accent-soft); }
+.st-get.open { background: var(--accent); color: var(--accent-ink); }
+.st-get.big { height: 34px; min-width: 96px; border-radius: 17px; font-size: 13.5px; }
+.st-hero .st-get { background: rgba(255, 255, 255, .16); color: #fff; }
+.st-hero .st-get.open { background: #f3efe7; color: #1d1c1a; }
+.st-get.busy { opacity: .7; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .4; } }
+.st-row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); margin-bottom: 8px; }
+.st-empty { padding: 50px; text-align: center; color: var(--ink-3); }
+.st-back { position: absolute; top: 18px; left: 18px; }
+.st-detail { max-width: 760px; margin: 8px auto 0; }
+.st-dhead { display: flex; align-items: center; gap: 22px; }
+.st-dhead .app-tile { border-radius: 22px; }
+.st-dhead h2 { margin: 0 0 4px; font-weight: 400; font-size: 26px; }
+.st-dbtns { display: flex; gap: 8px; margin-top: 14px; align-items: center; flex-wrap: wrap; }
+.st-banner { margin: 26px 0 20px; height: 200px; border-radius: 14px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.st-banner::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); }
+.st-banner div { width: 110px; height: 110px; color: rgba(243, 239, 231, .85); }
+.st-banner svg { stroke-width: .9; }
+.st-desc { line-height: 1.85; color: var(--ink-2); margin: 0 0 22px; }
+.st-info { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.st-info > div { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.st-tone { width: 26px; height: 26px; border-radius: 7px; border: 0; cursor: pointer; }
+.st-tone.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== Paint ===== */
+.pt-area { flex: 1; overflow: auto; background: var(--surface-3); background-image: var(--grain); display: grid; place-items: center; padding: 20px; }
+.pt-stack { position: relative; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 30px -12px rgba(0,0,0,.3); background: #fff; touch-action: none; }
+.pt-stack canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; }
+.pt-stack[data-tool="pen"], .pt-stack[data-tool="marker"], .pt-stack[data-tool="line"], .pt-stack[data-tool="rect"], .pt-stack[data-tool="ellipse"] { cursor: crosshair; }
+.pt-stack[data-tool="eraser"] { cursor: cell; }
+.pt-stack[data-tool="text"] { cursor: text; }
+.pt-stack[data-tool="fill"], .pt-stack[data-tool="picker"] { cursor: copy; }
+.pt-cur { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line-2); cursor: pointer; margin: 0 4px; flex: none; }
+.pt-palette { display: grid; grid-template-columns: repeat(6, 13px); grid-template-rows: repeat(2, 13px); gap: 3px; margin-right: 4px; }
+.pt-palette i { border-radius: 3px; cursor: pointer; border: 1px solid var(--line-2); }
+.pt-palette i:hover { outline: 1.5px solid var(--accent); }
+.pt-size { width: 90px; accent-color: var(--accent); }
+
+/* ===== Minesweeper ===== */
+.ms { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px; overflow: auto; background: var(--surface-2); background-image: var(--grain); }
+.ms-panel { padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.ms-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ms-num { font-family: var(--font-mono); font-size: 20px; letter-spacing: .08em; color: var(--accent); background: var(--surface-3); border-radius: 6px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
+.ms-face { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--raised); color: var(--ink-2); cursor: pointer; padding: 6px; }
+.ms-face:hover { color: var(--ink); }
+.ms-wrap { position: relative; }
+.ms-board { display: grid; gap: 2px; }
+.ms-c { width: 28px; height: 28px; border-radius: 4px; background: var(--surface-3); box-shadow: inset 0 -2px 0 rgba(0,0,0,.08); cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; font-family: var(--font-mono); user-select: none; }
+.ms-c:hover:not(.o) { filter: brightness(1.04); }
+.ms-c.o { background: var(--raised); box-shadow: none; cursor: default; }
+.ms-c.f::after { content: ""; width: 11px; height: 13px; background: var(--accent); clip-path: polygon(15% 0, 100% 30%, 15% 60%, 15% 100%, 0 100%, 0 0); }
+.ms-c.mine::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--raised), 0 0 0 3px var(--ink-3); }
+.ms-c.boom { background: #b2594a !important; }
+.ms-c.boom::after { background: #fff; box-shadow: none; }
+.ms-c.wrong { background: var(--surface-3); opacity: .6; }
+.ms-msg { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; background: color-mix(in srgb, var(--surface) 82%, transparent); border-radius: 6px; font-size: 16px; text-align: center; padding: 10px; animation: fade .3s; }
+.ms-foot { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+
+/* ===== System Monitor ===== */
+.sm-head { padding: 12px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.sm-body { flex: 1; overflow: auto; padding: 18px 20px; }
+.sm-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.sm-k { padding: 14px 16px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.sm-v { font-size: 22px; font-weight: 300; font-variant-numeric: tabular-nums; }
+.sm-block { padding: 14px 16px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); margin-bottom: 10px; }
+.sm-bh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; color: var(--ink-2); }
+.sm-bh .sm-v { font-size: 18px; color: var(--ink); }
+.sm-chart { width: 100%; height: 90px; display: block; }
+.sm-stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--surface-3); margin: 6px 0 16px; }
+.sm-stack i { display: block; height: 100%; }
+.sm-leg { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.sm-leg i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.sm-leg .grow { flex: 1; }
+.sm-body .set-row { padding: 12px 16px; }
+
+/* ===== Design Clock ===== */
+.ck { flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--surface-2); background-image: var(--grain); position: relative; }
+.win-body:fullscreen .ck { background-color: var(--surface-2); }
+.ck-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; container-type: size; }
+.ck-canvas { position: absolute; inset: 0; }
+.ck-bar { display: flex; align-items: center; gap: 4px; padding: 8px 10px; flex: none; transition: opacity .4s; }
+.ck-bar.dim { opacity: 0; }
+.ck-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.ck-chip { height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; font-size: 12.5px; }
+.ck-chip:hover { background: var(--surface-3); }
+.ck-chip.on { background: var(--ink); color: var(--surface); border-color: transparent; }
+.ck-thin-row { display: flex; align-items: flex-start; justify-content: center; }
+.ck-thin-t { font-size: min(26cqw, 60cqh); font-weight: 100; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.ck-thin-s { font-size: min(5cqw, 12cqh); font-weight: 300; color: var(--accent); margin: .6em 0 0 .5em; font-variant-numeric: tabular-nums; width: 1.5em; }
+.ck-thin-d { text-align: center; color: var(--ink-3); font-size: min(3.2cqw, 6cqh); margin-top: 1.4em; letter-spacing: .08em; }
+.ck-words { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15em .4em; max-width: 86%; font-size: min(10cqw, 16cqh); font-weight: 300; color: var(--ink); line-height: 1.25; text-align: center; }
+.ck-words.en { font-size: min(8.5cqw, 14cqh); letter-spacing: -.01em; }
+.ck-words .dim { color: var(--ink-3); }
+.ck-words .acc { color: var(--accent); }
+.ck-words .small { font-size: .5em; }
+.ck-flip { display: flex; align-items: center; justify-content: center; gap: min(1.4cqw, 2cqh); }
+.ck-card { position: relative; width: min(12cqw, 26cqh); height: min(17cqw, 36cqh); border-radius: min(1.4cqw, 3cqh); background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: center; font-size: min(12cqw, 26cqh); font-weight: 300; color: var(--ink); font-variant-numeric: tabular-nums; overflow: hidden; }
+.ck-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line-2); }
+.ck-card.tick span { animation: flip .38s var(--ease); }
+@keyframes flip { 0% { transform: rotateX(70deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+.ck-colon { display: flex; flex-direction: column; gap: min(2cqw, 4cqh); }
+.ck-colon i { width: min(1cqw, 2cqh); height: min(1cqw, 2cqh); border-radius: 50%; background: var(--ink-3); }
+
+</style>
   <script>
     /* apply theme before first paint to avoid a flash */
     try {
@@ -633,7 +773,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
 (function () {
   'use strict';
   const L = (window.Lumen = window.Lumen || {});
-  L.version = '1.0.0';
+  L.version = '1.1.0';
 
   /* ---------- DOM helpers ---------- */
   L.h = function h(tag, attrs, ...kids) {
@@ -887,7 +1027,10 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
     return wrap;
   };
   L.appTile = (app, size) => {
-    const t = L.h('div.app-tile.tone-' + app.id); t.innerHTML = L.icons[app.icon || app.id];
+    const t = L.h('div.app-tile.tone-' + app.id);
+    if (app.tone) t.style.background = app.tone;
+    if (L.icons[app.icon || app.id]) t.innerHTML = L.icons[app.icon || app.id];
+    else t.appendChild(L.h('span.glyph', { text: app.glyph || (L.appName ? L.appName(app.id) : '?').slice(0, 1) }));
     if (size) { t.style.width = t.style.height = size + 'px'; }
     return t;
   };
@@ -1237,7 +1380,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
 
   L.apps = {};
   L.registerApp = (def) => { L.apps[def.id] = Object.assign({ w: 820, h: 560, minW: 360, minH: 240, pinned: true }, def); };
-  L.appName = (id) => L.t('app_' + id);
+  L.appName = (id) => { const a = L.apps[id]; return a && a.title ? (typeof a.title === 'function' ? a.title() : a.title) : L.t('app_' + id); };
 
   let layer, z = 100, cascade = 0, active = null;
   const wins = [];
@@ -1262,7 +1405,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
     launch(appId, args = {}) {
       const app = L.apps[appId]; if (!app) return null;
       if (args.fileId) {
-        const ex = wins.find((w) => w.fileId === args.fileId);
+        const ex = wins.find((w) => w.fileId === args.fileId && w.app.id === appId);
         if (ex) { WM.focus(ex); return ex; }
       }
       if (app.single) {
@@ -1300,6 +1443,12 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
       if (active === w) { active = null; const next = topmost(); next && WM.focus(next); }
       L.emit('wm');
       return true;
+    },
+    resize(w, width, height) {
+      if (w.max) return;
+      const a = area(); w.rect.w = Math.min(width, a.w); w.rect.h = Math.min(height, a.h);
+      w.rect.x = L.clamp(w.rect.x, 0, Math.max(0, a.w - w.rect.w)); w.rect.y = L.clamp(w.rect.y, 0, Math.max(0, a.h - w.rect.h));
+      animate(w); applyRect(w);
     },
     async closeAll() { for (const w of wins.slice()) { const ok = await WM.close(w); if (!ok) return false; } return true; },
     taskbarClick(appId) {
@@ -2002,6 +2151,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
           { label: L.t('copy'), key: 'Ctrl+C', action: () => copy(false) },
           { label: L.t('f_duplicate'), icon: 'duplicate', action: () => { const made = ns.map((n) => L.vfs.copy(n.id, n.parent)).filter(Boolean); setTimeout(() => select(made.map((m) => m.id)), 80); } },
           one ? { label: L.t('rename'), icon: 'text', key: 'F2', action: () => rename(one) } : null,
+          one && one.kind === 'image' && L.store && L.store.isInstalled('paint') ? { label: L.t('pt_editInPaint'), icon: 'paint', action: () => L.wm.launch('paint', { fileId: one.id }) } : null,
           one && one.type === 'file' ? { label: L.t('f_download'), icon: 'download', action: () => L.vfs.download(one) } : null,
           one ? { label: L.t('f_props'), icon: 'info', action: () => props(one) } : null,
           '-',
@@ -2090,7 +2240,8 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
         L.tb('back', '', () => step(-1)), L.tb('fwd', '', () => step(1)), h('div.grow'),
         L.tb('zoomOut', '−', () => setZoom((zoom || fitScale()) / 1.25)), zl, L.tb('zoomIn', '+', () => setZoom((zoom || fitScale()) * 1.25)),
         h('button.menu-btn', { text: 'Fit', onclick: () => setZoom(0) }),
-        L.tb('download', L.t('f_download'), () => node && L.vfs.download(node)));
+        L.tb('download', L.t('f_download'), () => node && L.vfs.download(node)),
+        L.store && L.store.isInstalled('paint') ? h('button.btn', { text: L.t('pt_editInPaint'), style: { height: '30px', marginLeft: '6px' }, onclick: () => node && L.wm.launch('paint', { fileId: node.id }) }) : null);
       win.body.append(bar, stage);
       const fitScale = () => img.naturalWidth ? Math.min(1, (stage.clientWidth - 40) / img.naturalWidth, (stage.clientHeight - 40) / img.naturalHeight) : 1;
       function setZoom(z) { zoom = z ? L.clamp(z, .05, 8) : 0; const s = zoom || fitScale(); img.style.width = img.naturalWidth * s + 'px'; img.style.height = img.naturalHeight * s + 'px'; zl.textContent = Math.round(s * 100) + '%'; stage.classList.toggle('zoomed', !!zoom); }
@@ -3643,6 +3794,863 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
 
 </script>
   <script>
+/* LUMEN OS — Paint */
+(function () {
+  'use strict';
+  const L = window.Lumen;
+  const { h } = L;
+
+  L.i18n.add({
+    ja: {
+      app_paint: 'ペイント', pt_pen: 'ペン', pt_marker: 'マーカー', pt_eraser: '消しゴム', pt_line: '直線', pt_rect: '四角形', pt_ellipse: '楕円', pt_fill: '塗りつぶし', pt_text: 'テキスト', pt_picker: 'スポイト',
+      pt_size: '太さ', pt_shapeFill: '図形を塗る', pt_newCanvas: '新しいキャンバス', pt_width: '幅', pt_height: '高さ', pt_textPrompt: '入れる文字', pt_clear: 'すべて消す', pt_download: 'PNGでダウンロード', pt_custom: 'ほかの色…', pt_editInPaint: 'ペイントで編集'
+    },
+    en: {
+      app_paint: 'Paint', pt_pen: 'Pen', pt_marker: 'Marker', pt_eraser: 'Eraser', pt_line: 'Line', pt_rect: 'Rectangle', pt_ellipse: 'Ellipse', pt_fill: 'Fill', pt_text: 'Text', pt_picker: 'Eyedropper',
+      pt_size: 'Size', pt_shapeFill: 'Filled shapes', pt_newCanvas: 'New canvas', pt_width: 'Width', pt_height: 'Height', pt_textPrompt: 'Text to add', pt_clear: 'Clear all', pt_download: 'Download PNG', pt_custom: 'More colors…', pt_editInPaint: 'Edit in Paint'
+    }
+  });
+  const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const TOOL_ICONS = {
+    pen: I('<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>'),
+    marker: I('<path d="M9 15l-4 4h5l2-2"/><path d="M9 15l7.5-9.5a2 2 0 0 1 3 3L10 16z"/>'),
+    eraser: I('<path d="M8 19h12M5.5 15.5l9-9a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L11 18H8z"/>'),
+    line: I('<path d="M5 19L19 5"/>'),
+    rect: I('<rect x="4.5" y="6" width="15" height="12" rx="1"/>'),
+    ellipse: I('<ellipse cx="12" cy="12" rx="8" ry="6"/>'),
+    fill: I('<path d="M5 12l7-7 7 7-7 7z"/><path d="M19.5 15.5s1.5 1.8 1.5 2.8a1.5 1.5 0 0 1-3 0c0-1 1.5-2.8 1.5-2.8z"/>'),
+    text: I('<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>'),
+    picker: I('<path d="M14 6l4 4M5 19l1-4 9-9a2 2 0 0 1 3 3l-9 9z"/>')
+  };
+  const COLORS = ['#22211e', '#57554f', '#9a968f', '#ffffff', '#9b4f3a', '#c9704a', '#c9a46a', '#e3c77b', '#5d7a55', '#8fae86', '#4f6a8a', '#8eaac4', '#6c5a86', '#b48bb0', '#b0846a', '#e8d3c4'];
+
+  L.registerApp({
+    id: 'paint', icon: 'paint', tone: '#9b6b4f', store: true, w: 1060, h: 700, minW: 560, minH: 380,
+    launch(win, args) {
+      const st = { tool: 'pen', color: '#22211e', size: 6, fillShapes: false, zoom: 1, w: 1280, h: 800 };
+      const cv = h('canvas.pt-canvas'), ov = h('canvas.pt-overlay');
+      const ctx = cv.getContext('2d', { willReadFrequently: true }), octx = ov.getContext('2d');
+      const stack = h('div.pt-stack', null, cv, ov);
+      const area = h('div.pt-area', null, stack);
+      const undoS = [], redoS = [];
+
+      const ctl = new L.DocController(win, {
+        kind: 'image', ext: '.png', appId: 'paint',
+        blank: () => null,
+        get: () => cv.toDataURL('image/png'),
+        set: (d) => { undoS.length = redoS.length = 0; if (d) loadImage(d); else resize(1280, 800, true); },
+        exportPDF: () => L.printHTML(`<img src="${cv.toDataURL('image/png')}" style="max-width:100%">`, '@page{margin:12mm} img{display:block;margin:0 auto}', ctl.displayName),
+        onStatus: (s) => (statusR.textContent = s)
+      });
+
+      /* ---- toolbar ---- */
+      const toolBtns = {};
+      const tools = h('div.tb-group', null, Object.keys(TOOL_ICONS).map((t) => {
+        const b = h('button.ibtn', { html: TOOL_ICONS[t], 'data-tip': L.t('pt_' + t), onclick: () => setTool(t) });
+        toolBtns[t] = b; return b;
+      }));
+      const swatch = h('button.pt-cur', { 'data-tip': L.t('d_color') });
+      const colorIn = h('input', { type: 'color', value: st.color, style: { position: 'absolute', opacity: 0, width: 0, height: 0, pointerEvents: 'none' } });
+      colorIn.oninput = () => setColor(colorIn.value);
+      swatch.onclick = () => L.swatchMenu(swatch, COLORS, setColor, [{ label: L.t('pt_custom'), icon: 'palette', action: () => colorIn.click() }]);
+      const palette = h('div.pt-palette', null, COLORS.slice(0, 12).map((c) => h('i', { style: { background: c }, onclick: () => setColor(c) })));
+      const sizeIn = h('input.pt-size', { type: 'range', min: 1, max: 80, value: st.size, 'data-tip': L.t('pt_size') });
+      const sizeLbl = h('span.label', { text: st.size + 'px', style: { width: '38px' } });
+      sizeIn.oninput = () => { st.size = +sizeIn.value; sizeLbl.textContent = st.size + 'px'; };
+      const fillB = L.tb('fill', L.t('pt_shapeFill'), () => { st.fillShapes = !st.fillShapes; fillB.classList.toggle('on', st.fillShapes); });
+      fillB.innerHTML = I('<rect x="4.5" y="6" width="15" height="12" rx="1" fill="currentColor" opacity=".35"/>');
+      const zl = h('span.label', { style: { width: '44px', textAlign: 'center' } });
+      const fileBtn = h('button.menu-btn', { text: L.t('file') });
+      fileBtn.onclick = () => ctl.fileMenu(fileBtn, [
+        { label: L.t('pt_newCanvas') + '…', action: newCanvas },
+        { label: L.t('pt_download'), icon: 'download', action: () => cv.toBlob((b) => L.downloadBlob(b, ctl.displayName + '.png')) }]);
+      const undoB = L.tb('undo', L.t('undo') + ' (Ctrl+Z)', undo), redoB = L.tb('redo', L.t('redo') + ' (Ctrl+Y)', redo);
+      const bar = h('div.appbar', null, fileBtn, h('div.sep-v'), undoB, redoB, h('div.sep-v'), tools, h('div.sep-v'),
+        swatch, colorIn, palette, h('div.sep-v'), sizeIn, sizeLbl, fillB, h('div.grow'),
+        L.tb('zoomOut', '−', () => setZoom(st.zoom / 1.25)), zl, L.tb('zoomIn', '+', () => setZoom(st.zoom * 1.25)),
+        h('button.menu-btn', { text: 'Fit', onclick: fit }),
+        L.tb('trash', L.t('pt_clear'), () => { snap(); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, st.w, st.h); ctl.markDirty(); }));
+      const statusL = h('span'), statusR = h('span');
+      win.body.append(bar, area, h('div.statusbar', null, statusL, h('div.grow'), statusR));
+
+      function setTool(t) { st.tool = t; for (const k in toolBtns) toolBtns[k].classList.toggle('on', k === t); stack.dataset.tool = t; }
+      function setColor(c) { st.color = c; swatch.style.background = c; try { colorIn.value = c; } catch (e) {} }
+      function setZoom(z) { st.zoom = L.clamp(z, .1, 6); stack.style.width = st.w * st.zoom + 'px'; stack.style.height = st.h * st.zoom + 'px'; zl.textContent = Math.round(st.zoom * 100) + '%'; }
+      function fit() { const z = Math.min((area.clientWidth - 40) / st.w, (area.clientHeight - 40) / st.h, 1); setZoom(z > 0 ? z : 1); }
+      function resize(w, hh, clear) {
+        const keep = clear ? null : ctx.getImageData(0, 0, st.w, st.h);
+        st.w = cv.width = ov.width = w; st.h = cv.height = ov.height = hh;
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, hh); if (keep) ctx.putImageData(keep, 0, 0);
+        statusL.textContent = `${w} × ${hh}`; fit();
+      }
+      function loadImage(src) {
+        const img = new Image();
+        img.onload = () => { resize(img.width, img.height, true); ctx.drawImage(img, 0, 0); };
+        img.src = src;
+      }
+      async function newCanvas() {
+        const r = await L.modal((box, done) => {
+          const wi = h('input.field', { type: 'number', value: 1280, min: 16, max: 4096 }), hi = h('input.field', { type: 'number', value: 800, min: 16, max: 4096 });
+          box.append(h('h3', { text: L.t('pt_newCanvas') }),
+            h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, h('span.label', { text: L.t('pt_width') }), wi, h('span.label', { text: L.t('pt_height') }), hi),
+            h('div', { style: { display: 'flex', gap: '6px', marginTop: '12px', flexWrap: 'wrap' } }, [[1280, 800], [1920, 1080], [1080, 1080], [800, 1200]].map(([a, b]) => h('button.btn', { text: `${a}×${b}`, onclick: () => { wi.value = a; hi.value = b; } }))),
+            h('div.actions', null, h('button.btn', { text: L.t('cancel'), onclick: () => done(null) }), h('button.btn.primary', { text: L.t('ok'), onclick: () => done([L.clamp(+wi.value || 1280, 16, 4096), L.clamp(+hi.value || 800, 16, 4096)]) })));
+        });
+        if (!r) return;
+        if (ctl.node || ctl.dirty) { L.wm.launch('paint', { forceNew: true, size: r }); return; }
+        undoS.length = redoS.length = 0; resize(r[0], r[1], true);
+      }
+
+      /* ---- history ---- */
+      function snap() { undoS.push(ctx.getImageData(0, 0, st.w, st.h)); if (undoS.length > 30) undoS.shift(); redoS.length = 0; syncUndo(); }
+      function undo() { if (!undoS.length) return; redoS.push(ctx.getImageData(0, 0, st.w, st.h)); restore(undoS.pop()); }
+      function redo() { if (!redoS.length) return; undoS.push(ctx.getImageData(0, 0, st.w, st.h)); restore(redoS.pop()); }
+      function restore(d) { if (d.width !== st.w || d.height !== st.h) { st.w = cv.width = ov.width = d.width; st.h = cv.height = ov.height = d.height; setZoom(st.zoom); } ctx.putImageData(d, 0, 0); ctl.markDirty(); syncUndo(); }
+      function syncUndo() { undoB.disabled = !undoS.length; redoB.disabled = !redoS.length; }
+
+      /* ---- drawing ---- */
+      const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (st.w / r.width), y: (e.clientY - r.top) * (st.h / r.height) }; };
+      function strokeStyle(c) { c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = st.size; c.strokeStyle = st.color; c.fillStyle = st.color; }
+      function floodFill(x, y) {
+        x = Math.floor(x); y = Math.floor(y); if (x < 0 || y < 0 || x >= st.w || y >= st.h) return;
+        const img = ctx.getImageData(0, 0, st.w, st.h), d = img.data, W = st.w;
+        const i0 = (y * W + x) * 4, tr = d[i0], tg = d[i0 + 1], tb = d[i0 + 2], ta = d[i0 + 3];
+        const c = parseInt(st.color.slice(1), 16), nr = (c >> 16) & 255, ng = (c >> 8) & 255, nb = c & 255;
+        if (tr === nr && tg === ng && tb === nb && ta === 255) return;
+        const tol = 40, match = (i) => Math.abs(d[i] - tr) <= tol && Math.abs(d[i + 1] - tg) <= tol && Math.abs(d[i + 2] - tb) <= tol && Math.abs(d[i + 3] - ta) <= tol;
+        const seen = new Uint8Array(W * st.h); const q = [x, y];
+        while (q.length) {
+          const py = q.pop(), px = q.pop(); let lx = px;
+          while (lx >= 0 && !seen[py * W + lx] && match((py * W + lx) * 4)) lx--;
+          lx++; let up = false, dn = false;
+          for (let cx = lx; cx < W; cx++) {
+            const p = py * W + cx; if (seen[p] || !match(p * 4)) break;
+            seen[p] = 1; const i = p * 4; d[i] = nr; d[i + 1] = ng; d[i + 2] = nb; d[i + 3] = 255;
+            if (py > 0) { const u = p - W; if (!seen[u] && match(u * 4)) { if (!up) { q.push(cx, py - 1); up = true; } } else up = false; }
+            if (py < st.h - 1) { const v = p + W; if (!seen[v] && match(v * 4)) { if (!dn) { q.push(cx, py + 1); dn = true; } } else dn = false; }
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+      function shape(c, a, b) {
+        strokeStyle(c); c.beginPath();
+        if (st.tool === 'line') { c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); return; }
+        const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), w = Math.abs(b.x - a.x), hh = Math.abs(b.y - a.y);
+        if (st.tool === 'rect') c.rect(x, y, w, hh); else c.ellipse(x + w / 2, y + hh / 2, w / 2, hh / 2, 0, 0, Math.PI * 2);
+        st.fillShapes ? c.fill() : c.stroke();
+      }
+      stack.addEventListener('pointerdown', async (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault(); win.el.focus({ preventScroll: true });
+        const p0 = pos(e);
+        if (st.tool === 'picker') { const d = ctx.getImageData(Math.floor(p0.x), Math.floor(p0.y), 1, 1).data; setColor('#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('')); setTool('pen'); return; }
+        if (st.tool === 'fill') { snap(); floodFill(p0.x, p0.y); ctl.markDirty(); return; }
+        if (st.tool === 'text') {
+          const t = await L.prompt(L.t('pt_textPrompt'), ''); if (!t) return;
+          snap(); ctx.fillStyle = st.color; ctx.font = `${Math.max(12, st.size * 4)}px ${getComputedStyle(document.documentElement).getPropertyValue('--font')}`; ctx.textBaseline = 'top';
+          t.split('\n').forEach((line, i) => ctx.fillText(line, p0.x, p0.y + i * st.size * 5)); ctl.markDirty(); return;
+        }
+        snap(); stack.setPointerCapture(e.pointerId);
+        let last = p0; const pts = [p0];
+        const free = st.tool === 'pen' || st.tool === 'eraser';
+        if (free) {
+          strokeStyle(ctx); if (st.tool === 'eraser') { ctx.strokeStyle = ctx.fillStyle = '#ffffff'; }
+          ctx.beginPath(); ctx.arc(p0.x, p0.y, st.size / 2, 0, Math.PI * 2); ctx.fill();
+        }
+        const move = (ev) => {
+          const evs = ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev];
+          for (const ce of evs.length ? evs : [ev]) {
+            const p = pos(ce);
+            if (free) { ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+            else if (st.tool === 'marker') {
+              pts.push(p); octx.clearRect(0, 0, st.w, st.h); strokeStyle(octx); octx.globalAlpha = 1;
+              octx.beginPath(); octx.moveTo(pts[0].x, pts[0].y); pts.forEach((q) => octx.lineTo(q.x, q.y)); octx.lineWidth = st.size * 2.2; octx.stroke();
+            } else { octx.clearRect(0, 0, st.w, st.h); shape(octx, p0, ev.shiftKey && st.tool !== 'line' ? { x: p.x, y: p0.y + Math.sign(p.y - p0.y) * Math.abs(p.x - p0.x) } : p); }
+            last = p;
+          }
+        };
+        const up = (ev) => {
+          stack.removeEventListener('pointermove', move); stack.removeEventListener('pointerup', up); stack.removeEventListener('pointercancel', up);
+          if (st.tool === 'marker') { ctx.globalAlpha = .45; ctx.drawImage(ov, 0, 0); ctx.globalAlpha = 1; }
+          else if (!free) { const p = pos(ev); ctx.globalAlpha = 1; shape(ctx, p0, ev.shiftKey && st.tool !== 'line' ? { x: p.x, y: p0.y + Math.sign(p.y - p0.y) * Math.abs(p.x - p0.x) } : p); }
+          octx.clearRect(0, 0, st.w, st.h); ctl.markDirty();
+        };
+        stack.addEventListener('pointermove', move); stack.addEventListener('pointerup', up); stack.addEventListener('pointercancel', up);
+      });
+      stack.addEventListener('pointermove', (e) => { const p = pos(e); statusL.textContent = `${st.w} × ${st.h}   ${Math.round(p.x)}, ${Math.round(p.y)}`; });
+      area.addEventListener('wheel', (e) => { if (e.ctrlKey) { e.preventDefault(); setZoom(st.zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); } }, { passive: false });
+      win.listen(win.el, 'keydown', (e) => {
+        if (e.target.closest('input')) return;
+        const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+        if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+        else if (mod && k === 'y') { e.preventDefault(); redo(); }
+        else if (!mod && { b: 'pen', m: 'marker', e: 'eraser', l: 'line', r: 'rect', o: 'ellipse', g: 'fill', t: 'text', i: 'picker' }[k]) setTool({ b: 'pen', m: 'marker', e: 'eraser', l: 'line', r: 'rect', o: 'ellipse', g: 'fill', t: 'text', i: 'picker' }[k]);
+        else if (e.key === '[') { sizeIn.value = st.size = Math.max(1, st.size - 2); sizeLbl.textContent = st.size + 'px'; }
+        else if (e.key === ']') { sizeIn.value = st.size = Math.min(80, st.size + 2); sizeLbl.textContent = st.size + 'px'; }
+      });
+      win.el.addEventListener('paste', async (e) => {
+        const it = Array.from(e.clipboardData.items || []).find((i) => i.type.startsWith('image/')); if (!it) return;
+        e.preventDefault(); const url = await L.readFile(it.getAsFile(), 'dataURL'); const img = new Image();
+        img.onload = () => { snap(); ctx.drawImage(img, 0, 0); ctl.markDirty(); }; img.src = url;
+      });
+      win.onResize(L.debounce(fit, 80));
+
+      setTool('pen'); setColor(st.color); syncUndo();
+      ctl.start(args);
+      if (!ctl.newIn) ctl.newIn = 'pictures';
+      if (args.size) resize(args.size[0], args.size[1], true);
+      setTimeout(fit, 30);
+    }
+  });
+})();
+
+</script>
+  <script>
+/* LUMEN OS — Minesweeper */
+(function () {
+  'use strict';
+  const L = window.Lumen;
+  const { h } = L;
+
+  L.i18n.add({
+    ja: { app_mines: 'マインスイーパー', ms_easy: '初級', ms_mid: '中級', ms_hard: '上級', ms_win: 'クリア!', ms_lose: '地雷を踏みました', ms_best: 'ベスト {t}秒', ms_new: 'ベスト更新!', ms_again: 'もう一度', ms_hint: '右クリックで旗 ・ 数字をクリックで周りを開く' },
+    en: { app_mines: 'Minesweeper', ms_easy: 'Beginner', ms_mid: 'Intermediate', ms_hard: 'Expert', ms_win: 'Cleared!', ms_lose: 'You hit a mine', ms_best: 'Best {t}s', ms_new: 'New best!', ms_again: 'Play again', ms_hint: 'Right-click to flag · click a number to open around it' }
+  });
+  const LEVELS = { easy: [9, 9, 10], mid: [16, 16, 40], hard: [30, 16, 99] };
+  const NUM = ['', '#4f6a8a', '#5d7a55', '#9b4f3a', '#3d4f6b', '#7a3e3e', '#4a7a78', '#3a3a38', '#8a8a8a'];
+  const CELL = 28;
+
+  L.registerApp({
+    id: 'mines', icon: 'mines', tone: '#5b6470', store: true, w: 440, h: 560, minW: 320, minH: 360,
+    launch(win) {
+      let level = localStorage.getItem('lumen.mines.level') || 'easy';
+      let W, H, N, cells, state, opened, flags, t0, timer, firstDone;
+      const best = () => JSON.parse(localStorage.getItem('lumen.mines.best') || '{}');
+      const counter = h('div.ms-num'), clock = h('div.ms-num');
+      const face = h('button.ms-face', { onclick: () => newGame() });
+      const lvl = h('div.seg', null, Object.keys(LEVELS).map((k) => h('button', { 'data-k': k, text: L.t('ms_' + k), onclick: () => { level = k; localStorage.setItem('lumen.mines.level', k); newGame(true); } })));
+      const board = h('div.ms-board');
+      const bestEl = h('span.label');
+      const msg = h('div.ms-msg.hidden');
+      win.body.append(h('div.ms', null,
+        h('div.ms-top', null, lvl),
+        h('div.ms-panel', null, h('div.ms-bar', null, counter, face, clock), h('div.ms-wrap', null, board, msg)),
+        h('div.ms-foot', null, bestEl, h('span.label', { text: L.t('ms_hint') }))));
+
+      const setFace = (kind) => { face.innerHTML = { play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>', win: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6.5 9.5h4.5M13 9.5h4.5M8 9.5l.8 1.6h1.4l.8-1.6M14.5 9.5l.8 1.6h1.4l.8-1.6M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>', lose: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 9l2 2M10 9l-2 2M14 9l2 2M16 9l-2 2M9 16c1.8-1.4 4.2-1.4 6 0"/></svg>' }[kind]; };
+      const pad = (n) => String(Math.max(-99, Math.min(999, n))).padStart(3, '0');
+      function newGame(resize) {
+        [W, H, N] = LEVELS[level];
+        lvl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.k === level));
+        cells = Array.from({ length: W * H }, () => ({ mine: false, n: 0, open: false, flag: false }));
+        state = 'ready'; opened = 0; flags = 0; firstDone = false; clearInterval(timer); t0 = 0;
+        counter.textContent = pad(N); clock.textContent = pad(0); setFace('play'); msg.classList.add('hidden');
+        board.style.gridTemplateColumns = `repeat(${W}, ${CELL}px)`;
+        board.innerHTML = '';
+        cells.forEach((c, i) => { c.el = h('div.ms-c', { 'data-i': i }); board.appendChild(c.el); });
+        const b = best()[level]; bestEl.textContent = b ? L.t('ms_best', { t: b }) : '';
+        if (resize) L.wm.resize(win, Math.max(400, W * (CELL + 2) + 90), H * (CELL + 2) + 270);
+      }
+      const nb = (i) => { const x = i % W, y = (i / W) | 0, o = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < W && ny < H) o.push(ny * W + nx); } return o; };
+      function plant(safe) {
+        const avoid = new Set([safe, ...nb(safe)]); let k = 0;
+        while (k < N) { const i = (Math.random() * W * H) | 0; if (avoid.has(i) || cells[i].mine) continue; cells[i].mine = true; k++; }
+        cells.forEach((c, i) => { c.n = nb(i).filter((j) => cells[j].mine).length; });
+        firstDone = true; state = 'play'; t0 = Date.now();
+        timer = setInterval(() => { clock.textContent = pad(Math.floor((Date.now() - t0) / 1000)); }, 250);
+      }
+      function open(i) {
+        const stack = [i];
+        while (stack.length) {
+          const j = stack.pop(), c = cells[j];
+          if (c.open || c.flag) continue;
+          c.open = true; opened++; c.el.classList.add('o');
+          if (c.mine) { c.el.classList.add('boom'); return lose(); }
+          if (c.n) { c.el.textContent = c.n; c.el.style.color = NUM[c.n]; } else stack.push(...nb(j));
+        }
+        if (opened === W * H - N) winGame();
+      }
+      function chord(i) {
+        const c = cells[i]; if (!c.open || !c.n) return;
+        const ns = nb(i); if (ns.filter((j) => cells[j].flag).length !== c.n) return;
+        ns.forEach((j) => { if (state === 'play' && !cells[j].flag && !cells[j].open) open(j); });
+      }
+      function lose() {
+        state = 'over'; clearInterval(timer); setFace('lose');
+        cells.forEach((c) => { if (c.mine && !c.flag) { c.el.classList.add('o', 'mine'); } if (!c.mine && c.flag) c.el.classList.add('wrong'); });
+        showMsg(L.t('ms_lose'));
+      }
+      function winGame() {
+        state = 'over'; clearInterval(timer); setFace('win');
+        cells.forEach((c) => { if (c.mine && !c.flag) { c.flag = true; c.el.classList.add('f'); } }); counter.textContent = pad(0);
+        const t = Math.round((Date.now() - t0) / 100) / 10; const b = best();
+        const isBest = !b[level] || t < b[level]; if (isBest) { b[level] = t; localStorage.setItem('lumen.mines.best', JSON.stringify(b)); bestEl.textContent = L.t('ms_best', { t }); }
+        showMsg(L.t('ms_win') + `  ${t}s` + (isBest ? '  ·  ' + L.t('ms_new') : ''));
+      }
+      function showMsg(t) { msg.innerHTML = ''; msg.append(h('div', { text: t }), h('button.btn.primary', { text: L.t('ms_again'), onclick: () => newGame() })); msg.classList.remove('hidden'); }
+
+      let downBtns = 0;
+      board.addEventListener('contextmenu', (e) => e.preventDefault());
+      board.addEventListener('pointerdown', (e) => {
+        const el = e.target.closest('.ms-c'); if (!el || state === 'over') return;
+        const i = +el.dataset.i, c = cells[i];
+        if (e.button === 2) {
+          if (c.open) return chord(i);
+          c.flag = !c.flag; flags += c.flag ? 1 : -1; el.classList.toggle('f', c.flag); counter.textContent = pad(N - flags); return;
+        }
+        if (e.button !== 0) return;
+        if (e.pointerType === 'touch') {
+          // long press to flag on touch screens
+          let fired = false; const t = setTimeout(() => { fired = true; if (!c.open) { c.flag = !c.flag; flags += c.flag ? 1 : -1; el.classList.toggle('f', c.flag); counter.textContent = pad(N - flags); } }, 380);
+          const end = () => { clearTimeout(t); el.removeEventListener('pointerup', end); if (!fired) act(i); };
+          el.addEventListener('pointerup', end); return;
+        }
+        act(i);
+      });
+      function act(i) {
+        const c = cells[i]; if (c.flag) return;
+        if (!firstDone) plant(i);
+        if (c.open) chord(i); else open(i);
+      }
+      win.cleanup.push(() => clearInterval(timer));
+      newGame(false);
+      setTimeout(() => L.wm.resize(win, Math.max(400, W * (CELL + 2) + 90), H * (CELL + 2) + 270), 0);
+    }
+  });
+})();
+
+</script>
+  <script>
+/* LUMEN OS — System Monitor */
+(function () {
+  'use strict';
+  const L = window.Lumen;
+  const { h } = L;
+  const BOOT = Date.now();
+
+  L.i18n.add({
+    ja: {
+      app_sysmon: 'システムモニター', sm_proc: 'アプリ', sm_perf: 'パフォーマンス', sm_disk: 'ストレージ', sm_info: '情報', sm_end: '終了', sm_active: '使用中', sm_min: '最小化', sm_bg: '待機中',
+      sm_fps: '描画の滑らかさ', sm_load: '処理の負荷', sm_heap: 'メモリ(JavaScript)', sm_na: 'このブラウザでは取得できません', sm_windows: '開いているウィンドウ', sm_uptime: '起動してからの時間',
+      sm_total: '合計', sm_quota: '使える容量', sm_apps: 'Prism のアプリ', sm_wall: '壁紙', sm_os: 'OS', sm_browser: 'ブラウザ', sm_cores: 'CPU のコア数', sm_screen: '画面', sm_net: 'ネット接続', sm_online: 'オンライン', sm_offline: 'オフライン', sm_mode: '起動のしかた', sm_pwa: 'アプリとして起動', sm_tab: 'ブラウザのタブ', sm_none: '開いているアプリはありません', sm_lang: '言語'
+    },
+    en: {
+      app_sysmon: 'System Monitor', sm_proc: 'Apps', sm_perf: 'Performance', sm_disk: 'Storage', sm_info: 'About', sm_end: 'End task', sm_active: 'Active', sm_min: 'Minimized', sm_bg: 'Idle',
+      sm_fps: 'Smoothness', sm_load: 'Load', sm_heap: 'Memory (JavaScript)', sm_na: 'Not available in this browser', sm_windows: 'Open windows', sm_uptime: 'Uptime',
+      sm_total: 'Total', sm_quota: 'Available', sm_apps: 'Prism apps', sm_wall: 'Wallpaper', sm_os: 'OS', sm_browser: 'Browser', sm_cores: 'CPU cores', sm_screen: 'Screen', sm_net: 'Network', sm_online: 'Online', sm_offline: 'Offline', sm_mode: 'Running as', sm_pwa: 'Installed app', sm_tab: 'Browser tab', sm_none: 'No apps are open', sm_lang: 'Language'
+    }
+  });
+
+  function chart(color) {
+    const cv = h('canvas.sm-chart'); const data = [];
+    return {
+      el: cv,
+      push(v) { data.push(v); if (data.length > 90) data.shift(); },
+      draw(max) {
+        const dpr = devicePixelRatio || 1, w = cv.clientWidth, hh = cv.clientHeight; if (!w) return;
+        if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = hh * dpr; }
+        const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, hh);
+        const line = getComputedStyle(cv).getPropertyValue('--line') || 'rgba(0,0,0,.08)';
+        c.strokeStyle = line; c.lineWidth = 1;
+        for (let i = 1; i < 4; i++) { const y = Math.round((hh * i) / 4) + .5; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+        if (data.length < 2) return;
+        const step = w / 89, x0 = w - (data.length - 1) * step;
+        c.beginPath(); data.forEach((v, i) => { const x = x0 + i * step, y = hh - (Math.min(v, max) / max) * (hh - 4) - 2; i ? c.lineTo(x, y) : c.moveTo(x, y); });
+        c.strokeStyle = color; c.lineWidth = 1.6; c.stroke();
+        c.lineTo(w, hh); c.lineTo(x0, hh); c.closePath(); c.globalAlpha = .12; c.fillStyle = color; c.fill(); c.globalAlpha = 1;
+      }
+    };
+  }
+
+  L.registerApp({
+    id: 'sysmon', icon: 'sysmon', tone: '#4f5a57', store: true, single: true, w: 760, h: 540, minW: 480, minH: 360,
+    launch(win) {
+      let tab = 'proc';
+      const tabs = h('div.seg');
+      const body = h('div.sm-body');
+      win.body.append(h('div.sm-head', null, tabs), body);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#a27b3e';
+      const fpsC = chart(accent), loadC = chart('#6f8a7a'), heapC = chart('#6f7a93');
+      let frames = 0, lastT = performance.now(), fps = 60, lag = 0, raf, int;
+      const loop = () => { frames++; raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop);
+      let expected = performance.now() + 100;
+      const lagT = setInterval(() => { const now = performance.now(); lag = lag * .7 + Math.max(0, now - expected) * .3; expected = now + 100; }, 100);
+      int = setInterval(() => {
+        const now = performance.now(); fps = Math.round((frames * 1000) / (now - lastT)); frames = 0; lastT = now;
+        fpsC.push(fps); loadC.push(Math.min(100, lag)); if (performance.memory) heapC.push(performance.memory.usedJSHeapSize / 1048576);
+        if (tab === 'perf') drawPerf(); if (tab === 'proc') drawProc();
+      }, 1000);
+      win.cleanup.push(() => { cancelAnimationFrame(raf); clearInterval(int); clearInterval(lagT); });
+
+      const drawTabs = () => { tabs.innerHTML = ''; ['proc', 'perf', 'disk', 'info'].forEach((k) => tabs.appendChild(h('button', { class: tab === k ? 'on' : '', text: L.t('sm_' + k), onclick: () => { tab = k; render(); } }))); };
+      let perfEls = null;
+      function render() { drawTabs(); body.innerHTML = ''; perfEls = null; ({ proc: drawProc, perf: drawPerf, disk: drawDisk, info: drawInfo })[tab](); }
+      function drawProc() {
+        body.innerHTML = '';
+        const list = L.wm.list().filter((w) => w !== win);
+        body.appendChild(h('div.sm-kpi', null, kpi(L.t('sm_windows'), list.length + 1), kpi(L.t('sm_uptime'), dur(Date.now() - BOOT)), kpi('FPS', fps)));
+        if (!list.length) return body.appendChild(h('div.st-empty', { text: L.t('sm_none') }));
+        const act = L.wm.active();
+        list.forEach((w) => body.appendChild(h('div.st-row', null, L.appTile(w.app, 32),
+          h('div.st-card-t', null, h('div.nm', { text: w.title || L.appName(w.app.id) }), h('div.label', { text: w === act ? L.t('sm_active') : w.minimized ? L.t('sm_min') : L.t('sm_bg') })),
+          h('button.btn', { text: L.t('sm_end'), onclick: () => { L.wm.close(w, true); setTimeout(drawProc, 200); } }))));
+      }
+      const kpi = (k, v) => h('div.sm-k', null, h('div.label', { text: k }), h('div.sm-v', { text: v }));
+      function drawPerf() {
+        if (!perfEls) {
+          body.innerHTML = '';
+          perfEls = { fps: h('div.sm-v'), load: h('div.sm-v'), heap: h('div.sm-v') };
+          const block = (title, v, c, sub) => h('div.sm-block', null, h('div.sm-bh', null, h('span', { text: title }), v), c.el, sub ? h('div.label', { text: sub }) : null);
+          body.append(block(L.t('sm_fps'), perfEls.fps, fpsC), block(L.t('sm_load'), perfEls.load, loadC),
+            block(L.t('sm_heap'), perfEls.heap, heapC, performance.memory ? null : L.t('sm_na')));
+        }
+        perfEls.fps.textContent = fps + ' fps'; perfEls.load.textContent = Math.min(100, Math.round(lag)) + ' %';
+        perfEls.heap.textContent = performance.memory ? (performance.memory.usedJSHeapSize / 1048576).toFixed(1) + ' MB' : '—';
+        fpsC.draw(70); loadC.draw(100); heapC.draw(Math.max(64, ...[performance.memory ? performance.memory.jsHeapSizeLimit / 1048576 / 8 : 64]));
+      }
+      async function drawDisk() {
+        body.innerHTML = '';
+        const groups = { doc: 0, slides: 0, sheet: 0, image: 0, text: 0, other: 0 };
+        Object.values(L.vfs.raw().nodes).forEach((n) => { if (n.type === 'file') groups[groups[n.kind] !== undefined ? n.kind : 'other'] += L.vfs.size(n); });
+        let apps = 0; for (const id of L.settings.get('installed') || []) { const v = await L.db.get('app:' + id).catch(() => null); if (v) apps += v.length; }
+        const wp = ((await L.db.get('wallpaper').catch(() => null)) || '').length;
+        const rows = [['kind_doc', groups.doc, '#556580'], ['kind_slides', groups.slides, '#a2654b'], ['kind_sheet', groups.sheet, '#627660'], ['kind_image', groups.image, '#6f6474'], ['kind_text', groups.text + groups.other, '#8d8a83'], ['sm_apps', apps, '#a27b3e'], ['sm_wall', wp, '#5b6470']];
+        const total = rows.reduce((a, r) => a + r[1], 0) || 1;
+        const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate().catch(() => null) : null;
+        body.appendChild(h('div.sm-kpi', null, kpi(L.t('sm_total'), L.fmtSize(total)), kpi(L.t('sm_quota'), est && est.quota ? L.fmtSize(est.quota) : '—')));
+        body.appendChild(h('div.sm-stack', null, rows.map(([, v, c]) => h('i', { style: { width: (v / total) * 100 + '%', background: c } }))));
+        rows.forEach(([k, v, c]) => body.appendChild(h('div.sm-leg', null, h('i', { style: { background: c } }), h('span', { text: L.t(k) }), h('span.grow'), h('span.muted', { text: L.fmtSize(v) }))));
+      }
+      function drawInfo() {
+        body.innerHTML = '';
+        const ua = navigator.userAgent; const br = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+        const ver = (ua.match(/(?:Edg|Chrome|Firefox|Version)\/([\d.]+)/) || [])[1] || '';
+        const os = /CrOS/.test(ua) ? 'ChromeOS' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'macOS' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Linux/.test(ua) ? 'Linux' : '—';
+        const r = (k, v) => h('div.set-row', null, h('span.muted', { text: k }), h('span', { text: v }));
+        body.appendChild(h('div.set-card', null,
+          r('LUMEN OS', L.version), r(L.t('sm_os'), os), r(L.t('sm_browser'), `${br} ${ver.split('.')[0]}`), r(L.t('sm_cores'), navigator.hardwareConcurrency || '—'),
+          r(L.t('sm_screen'), `${screen.width} × ${screen.height} @${devicePixelRatio}x`), r(L.t('sm_net'), navigator.onLine ? L.t('sm_online') : L.t('sm_offline')),
+          r(L.t('sm_mode'), matchMedia('(display-mode: standalone)').matches ? L.t('sm_pwa') : L.t('sm_tab')), r(L.t('sm_lang'), navigator.language), r(L.t('sm_uptime'), dur(Date.now() - BOOT))));
+      }
+      const dur = (ms) => { const s = Math.floor(ms / 1000), hh = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return hh ? `${hh}h ${m}m` : `${m}m ${s % 60}s`; };
+      win.cleanup.push(L.on('wm', () => tab === 'proc' && !win.closed && drawProc()));
+      render();
+    }
+  });
+})();
+
+</script>
+  <script>
+/* LUMEN OS — Design Clock */
+(function () {
+  'use strict';
+  const L = window.Lumen;
+  const { h } = L;
+
+  L.i18n.add({
+    ja: { app_clock: 'デザイン時計', ck_mono: 'モノ', ck_thin: 'シン', ck_words: 'ことば', ck_flip: 'フリップ', ck_rings: 'リング', ck_bauhaus: 'バウハウス', ck_seconds: '秒を表示', ck_full: '全画面' },
+    en: { app_clock: 'Design Clock', ck_mono: 'Mono', ck_thin: 'Thin', ck_words: 'Words', ck_flip: 'Flip', ck_rings: 'Rings', ck_bauhaus: 'Bauhaus', ck_seconds: 'Show seconds', ck_full: 'Full screen' }
+  });
+  const FACES = ['mono', 'thin', 'words', 'flip', 'rings', 'bauhaus'];
+  const KAN = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const kanji = (n) => n <= 10 ? KAN[n] : n < 20 ? '十' + (n % 10 ? KAN[n % 10] : '') : KAN[Math.floor(n / 10)] + '十' + (n % 10 ? KAN[n % 10] : '');
+  const EN = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+  function wordsEn(d) {
+    let m = Math.round(d.getMinutes() / 5) * 5, hr = d.getHours() % 12;
+    if (m === 60) { m = 0; hr = (hr + 1) % 12; }
+    const next = EN[(hr + 1) % 12], cur = EN[hr];
+    const map = { 0: ['it is', cur, "o’clock"], 5: ['five', 'past', cur], 10: ['ten', 'past', cur], 15: ['quarter', 'past', cur], 20: ['twenty', 'past', cur], 25: ['twenty-five', 'past', cur], 30: ['half', 'past', cur], 35: ['twenty-five', 'to', next], 40: ['twenty', 'to', next], 45: ['quarter', 'to', next], 50: ['ten', 'to', next], 55: ['five', 'to', next] };
+    return map[m];
+  }
+
+  L.registerApp({
+    id: 'clock', icon: 'clock', tone: '#6b5f52', store: true, w: 640, h: 560, minW: 300, minH: 300,
+    launch(win) {
+      let face = localStorage.getItem('lumen.clock.face') || 'mono';
+      let secs = localStorage.getItem('lumen.clock.secs') !== '0';
+      const stage = h('div.ck-stage');
+      const chips = h('div.ck-chips', null, FACES.map((f) => h('button.ck-chip', { 'data-f': f, text: L.t('ck_' + f), onclick: () => { face = f; localStorage.setItem('lumen.clock.face', f); build(); } })));
+      const secB = L.tb('clock', L.t('ck_seconds'), () => { secs = !secs; localStorage.setItem('lumen.clock.secs', secs ? '1' : '0'); secB.classList.toggle('on', secs); build(); });
+      secB.classList.toggle('on', secs);
+      const fullB = L.tb('fullscreen', L.t('ck_full'), () => { const el = win.body; document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen().catch(() => {}); });
+      const bar = h('div.ck-bar', null, chips, h('div.grow'), secB, fullB);
+      win.body.append(h('div.ck', null, stage, bar));
+      let hideT; win.body.addEventListener('mousemove', () => { bar.classList.remove('dim'); clearTimeout(hideT); hideT = setTimeout(() => document.fullscreenElement && bar.classList.add('dim'), 1800); });
+
+      let cv, ctx, dom = {}, raf;
+      const css = (v) => getComputedStyle(win.body).getPropertyValue(v).trim();
+      function build() {
+        chips.querySelectorAll('.ck-chip').forEach((c) => c.classList.toggle('on', c.dataset.f === face));
+        stage.innerHTML = ''; stage.className = 'ck-stage f-' + face; dom = {}; cv = null;
+        if (['mono', 'rings', 'bauhaus'].includes(face)) { cv = h('canvas.ck-canvas'); stage.appendChild(cv); ctx = cv.getContext('2d'); }
+        else if (face === 'thin') { dom.t = h('div.ck-thin-t'); dom.s = h('span.ck-thin-s'); dom.d = h('div.ck-thin-d'); stage.append(h('div', null, h('div.ck-thin-row', null, dom.t, dom.s), dom.d)); }
+        else if (face === 'words') { dom.w = h('div.ck-words'); stage.appendChild(dom.w); }
+        else if (face === 'flip') {
+          dom.cards = [0, 1, 2, 3, 4, 5].slice(0, secs ? 6 : 4).map(() => h('div.ck-card', null, h('span')));
+          const g = h('div.ck-flip');
+          dom.cards.forEach((c, i) => { if (i === 2 || i === 4) g.appendChild(h('div.ck-colon', null, h('i'), h('i'))); g.appendChild(c); });
+          dom.d = h('div.ck-thin-d'); stage.append(h('div', null, g, dom.d));
+        }
+        last = '';
+      }
+      let last = '';
+      const loc = () => (L.settings.get('lang') === 'ja' ? 'ja-JP' : 'en-US');
+      function frame() {
+        raf = requestAnimationFrame(frame);
+        const d = new Date();
+        if (cv) return drawCanvas(d);
+        const key = d.getHours() + ':' + d.getMinutes() + ':' + (secs ? d.getSeconds() : '') + face;
+        if (key === last) return; last = key;
+        const H2 = String(L.settings.get('clock24') ? d.getHours() : (d.getHours() % 12 || 12)).padStart(2, '0'), M2 = String(d.getMinutes()).padStart(2, '0'), S2 = String(d.getSeconds()).padStart(2, '0');
+        const dateLong = d.toLocaleDateString(loc(), { weekday: 'long', month: 'long', day: 'numeric' });
+        if (face === 'thin') { dom.t.textContent = `${H2}:${M2}`; dom.s.textContent = secs ? S2 : ''; dom.d.textContent = dateLong; }
+        else if (face === 'flip') {
+          const digits = (H2 + M2 + (secs ? S2 : '')).split('');
+          dom.cards.forEach((c, i) => { const sp = c.firstChild; if (sp.textContent !== digits[i]) { sp.textContent = digits[i]; c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick'); } });
+          dom.d.textContent = dateLong;
+        } else if (face === 'words') {
+          dom.w.innerHTML = '';
+          if (L.settings.get('lang') === 'ja') {
+            const hr = d.getHours();
+            const parts = [['いま', 'dim'], [hr < 12 ? '午前' : '午後', 'dim'], [kanji(hr % 12 || 12) + '時', ''], [d.getMinutes() ? kanji(d.getMinutes()) + '分' : 'ちょうど', d.getMinutes() ? '' : 'acc']];
+            if (secs) parts.push([kanji(d.getSeconds()) + '秒', 'dim small']);
+            parts.forEach(([t, c]) => dom.w.appendChild(h('span', { class: c, text: t })));
+          } else {
+            const p = wordsEn(d); dom.w.classList.add('en');
+            p.forEach((t, i) => dom.w.appendChild(h('span', { class: i === 2 || (p[0] === 'it is' && i === 1) ? '' : 'dim', text: t })));
+          }
+        }
+      }
+      function drawCanvas(d) {
+        const dpr = devicePixelRatio || 1, W = stage.clientWidth, Hh = stage.clientHeight; if (!W || !Hh) return;
+        if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); cv.style.width = W + 'px'; cv.style.height = Hh + 'px'; }
+        const c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, Hh);
+        const R = Math.min(W, Hh) * .4, cx = W / 2, cy = Hh / 2;
+        const ink = css('--ink'), ink3 = css('--ink-3'), acc = css('--accent'), raised = css('--raised'), line = css('--line-2');
+        const ms = d.getMilliseconds(), s = d.getSeconds() + ms / 1000, m = d.getMinutes() + s / 60, hr = (d.getHours() % 12) + m / 60;
+        const hand = (ang, len, w, col, back = 0, cap = 'round') => { c.save(); c.translate(cx, cy); c.rotate(ang); c.strokeStyle = col; c.lineWidth = w; c.lineCap = cap; c.beginPath(); c.moveTo(0, back); c.lineTo(0, -len); c.stroke(); c.restore(); };
+        const A = (v, max) => (v / max) * Math.PI * 2;
+        if (face === 'mono') {
+          c.beginPath(); c.arc(cx, cy, R * 1.08, 0, Math.PI * 2); c.fillStyle = raised; c.fill(); c.strokeStyle = line; c.lineWidth = 1; c.stroke();
+          for (let i = 0; i < 60; i++) { const big = i % 5 === 0; c.save(); c.translate(cx, cy); c.rotate(A(i, 60)); c.strokeStyle = big ? ink : ink3; c.lineWidth = big ? 2 : 1; c.beginPath(); c.moveTo(0, -R * (big ? .86 : .92)); c.lineTo(0, -R * .97); c.stroke(); c.restore(); }
+          hand(A(hr, 12), R * .52, R * .035, ink, R * .08); hand(A(m, 60), R * .8, R * .022, ink, R * .1);
+          if (secs) { hand(A(s, 60), R * .9, 1.6, acc, R * .2); }
+          c.beginPath(); c.arc(cx, cy, R * .028, 0, Math.PI * 2); c.fillStyle = secs ? acc : ink; c.fill();
+        } else if (face === 'rings') {
+          const ring = (r, frac, col, w) => { c.lineCap = 'round'; c.lineWidth = w; c.strokeStyle = line; c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke(); c.strokeStyle = col; c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.001, frac)); c.stroke(); };
+          const w = R * .07;
+          ring(R, (d.getHours() + m / 60) / 24, ink, w); ring(R * .8, m / 60, ink3, w); if (secs) ring(R * .6, s / 60, acc, w * .7);
+          c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.font = `200 ${R * .32}px ${css('--font')}`; c.fillText(`${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, cx, cy - (secs ? 0 : 0));
+          c.fillStyle = ink3; c.font = `400 ${R * .075}px ${css('--font')}`; c.fillText(d.toLocaleDateString(loc(), { month: 'short', day: 'numeric', weekday: 'short' }), cx, cy + R * .26);
+        } else if (face === 'bauhaus') {
+          c.beginPath(); c.arc(cx, cy, R * 1.08, 0, Math.PI * 2); c.fillStyle = raised; c.fill();
+          c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `600 ${R * .2}px ${css('--font')}`;
+          [[12, 0], [3, 3], [6, 6], [9, 9]].forEach(([n, p]) => { const a = A(p, 12) - Math.PI / 2; c.fillText(String(n), cx + Math.cos(a) * R * .78, cy + Math.sin(a) * R * .78); });
+          for (let i = 0; i < 12; i++) { if (i % 3 === 0) continue; const a = A(i, 12) - Math.PI / 2; c.beginPath(); c.arc(cx + Math.cos(a) * R * .8, cy + Math.sin(a) * R * .8, R * .025, 0, Math.PI * 2); c.fill(); }
+          hand(A(hr, 12), R * .5, R * .07, ink, 0, 'butt'); hand(A(m, 60), R * .72, R * .045, ink, 0, 'butt');
+          c.beginPath(); c.arc(cx, cy, R * .07, 0, Math.PI * 2); c.fillStyle = ink; c.fill();
+          if (secs) { const a = A(Math.floor(s), 60) - Math.PI / 2; hand(A(Math.floor(s), 60), R * .66, 1.4, acc); c.beginPath(); c.arc(cx + Math.cos(a) * R * .66, cy + Math.sin(a) * R * .66, R * .045, 0, Math.PI * 2); c.fillStyle = acc; c.fill(); }
+          c.beginPath(); c.arc(cx, cy, R * .025, 0, Math.PI * 2); c.fillStyle = secs ? acc : raised; c.fill();
+        }
+      }
+      build(); frame();
+      win.cleanup.push(() => cancelAnimationFrame(raf));
+      win.cleanup.push(L.on('settings', (ch) => ('lang' in ch || 'clock24' in ch) && (last = '')));
+    }
+  });
+})();
+
+</script>
+  <script>
+/* LUMEN OS — Prism (app store), install management, HTML app runner */
+(function () {
+  'use strict';
+  const L = window.Lumen;
+  const { h } = L;
+
+  const P = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  Object.assign(L.icons, {
+    store: P('<path d="M12 3.5L20.5 19H3.5z"/><path d="M12 3.5L9.5 19M12 3.5l4 15.5"/>'),
+    paint: P('<path d="M14.5 4.5l5 5-8.2 8.2a3.5 3.5 0 0 1-2.5 1L5 19l.3-3.8a3.5 3.5 0 0 1 1-2.5z"/><path d="M12.5 6.5l5 5"/>'),
+    mines: P('<circle cx="12" cy="13" r="5.5"/><path d="M12 4.5v3M12 18.5v1M4.5 13h2M17.5 13h2M6.7 7.7l1.4 1.4M15.9 16.9l1.4 1.4M17.3 7.7l-1.4 1.4"/><circle cx="10.2" cy="11.2" r="1" fill="currentColor"/>'),
+    sysmon: P('<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M6.5 13.5h2.5l1.5-4 3 7 1.5-3h2.5"/>'),
+    clock: P('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+    music: P('<path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>'),
+    poop: P('<path d="M7 19.5h10a3 3 0 0 0 .6-5.9A3 3 0 0 0 15 9.5h-.4A2.7 2.7 0 0 0 12 5.5c0-1 .5-1.7 1-2-2.3.2-4 1.7-4 3.6 0 .9.3 1.6.8 2.4H9a3 3 0 0 0-2.6 4.1A3 3 0 0 0 7 19.5z"/>'),
+    chef: P('<path d="M7 13.5V19h10v-5.5"/><path d="M7 13.5a3.5 3.5 0 0 1-.6-6.9A4 4 0 0 1 12 4a4 4 0 0 1 5.6 2.6 3.5 3.5 0 0 1-.6 6.9z"/><path d="M7 16.5h10"/>'),
+    rocket: P('<path d="M12 3c3 2.2 4.5 5.4 4.5 9.5V16h-9v-3.5C7.5 8.4 9 5.2 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M7.5 13L5 16v2.5h2.5M16.5 13l2.5 3v2.5h-2.5M10.5 19.5L12 21l1.5-1.5"/>'),
+    puzzle: P('<path d="M9 4.5h3.5a1.8 1.8 0 1 1 3.5 0H19.5V9a1.8 1.8 0 1 1 0 3.5V19.5h-4a1.8 1.8 0 1 0-3.5 0H4.5V15a1.8 1.8 0 1 0 0-3.5V4.5z"/>')
+  });
+
+  L.i18n.add({
+    ja: {
+      app_store: 'Prism', st_discover: 'おすすめ', st_games: 'ゲーム', st_tools: 'ツール', st_creative: 'クリエイティブ', st_music: '音楽', st_system: 'システム', st_installed: 'インストール済み', st_add: '自作アプリを追加',
+      st_get: '入手', st_open: '開く', st_update: '更新', st_installing: '入手中…', st_today: '今日のアプリ', st_lumenApps: 'LUMEN のアプリ', st_myApps: 'satoki0912 のアプリ', st_custom: '追加したアプリ',
+      st_dev: '開発', st_cat: 'カテゴリ', st_offline: 'オフライン', st_yes: '使える', st_needsNet: 'ネット接続が必要', st_source: '入手元', st_builtin: 'LUMEN に内蔵', st_web: 'Web', st_htmlFile: 'HTMLファイル',
+      st_needFile: 'HTMLファイルを選んでください', st_needFileBody: '「{name}」は、まだLUMENのサイトに置かれていません。\nパソコンにあるこのゲームのHTMLファイルを選ぶと、LUMENに取り込みます。\n\nリポジトリに「{file}」という名前で置くと、どの端末でも自動で入るようになります。', st_choose: 'ファイルを選ぶ',
+      st_uninstalled: 'アンインストールしました', st_installedMsg: '「{name}」を入手しました', st_uninstallQ: '「{name}」をアンインストールしますか?', st_uninstallB: 'このアプリの保存データも削除されることがあります。',
+      st_empty: 'まだインストールしたアプリはありません', st_addTitle: '自作アプリを追加', st_addBody: '1つのファイルで動くHTMLアプリや、公開済みのWebアプリをLUMENのアプリにできます。', st_name: 'アプリ名', st_from: '読み込み元', st_fromFile: 'HTMLファイル', st_fromUrl: 'URL',
+      st_color: '色', st_letter: 'アイコンの文字(1文字)', st_add2: '追加', st_missing: 'このアプリのデータが見つかりません。Prism から入れ直してください。', st_reloadApp: '再読み込み', st_popout: '新しいタブで開く', st_notFound: 'ファイルを読み込めませんでした', st_updated: '最新版に更新しました', st_featured: 'おすすめ'
+    },
+    en: {
+      app_store: 'Prism', st_discover: 'Discover', st_games: 'Games', st_tools: 'Tools', st_creative: 'Creative', st_music: 'Music', st_system: 'System', st_installed: 'Installed', st_add: 'Add your own app',
+      st_get: 'Get', st_open: 'Open', st_update: 'Update', st_installing: 'Getting…', st_today: 'App of the day', st_lumenApps: 'LUMEN apps', st_myApps: 'Apps by satoki0912', st_custom: 'Your added apps',
+      st_dev: 'Developer', st_cat: 'Category', st_offline: 'Offline', st_yes: 'Works offline', st_needsNet: 'Needs internet', st_source: 'Source', st_builtin: 'Built into LUMEN', st_web: 'Web', st_htmlFile: 'HTML file',
+      st_needFile: 'Choose the HTML file', st_needFileBody: '“{name}” is not on the LUMEN site yet.\nChoose this game’s HTML file on your computer to bring it into LUMEN.\n\nIf you put it in the repository as “{file}”, it installs automatically on every device.', st_choose: 'Choose file',
+      st_uninstalled: 'Uninstalled', st_installedMsg: 'Got “{name}”', st_uninstallQ: 'Uninstall “{name}”?', st_uninstallB: 'Data saved by this app may also be removed.',
+      st_empty: 'No apps installed yet', st_addTitle: 'Add your own app', st_addBody: 'Turn a single-file HTML app, or a web app that is already online, into a LUMEN app.', st_name: 'App name', st_from: 'Source', st_fromFile: 'HTML file', st_fromUrl: 'URL',
+      st_color: 'Color', st_letter: 'Icon letter (1 character)', st_add2: 'Add', st_missing: 'This app’s data was not found. Reinstall it from Prism.', st_reloadApp: 'Reload', st_popout: 'Open in new tab', st_notFound: 'Could not load the file', st_updated: 'Updated to the latest version', st_featured: 'Featured'
+    }
+  });
+
+  /* ---------- catalog ---------- */
+  const CATALOG = [
+    { id: 'selene', kind: 'html', file: 'selene.html', cat: 'games', icon: 'rocket', tone: '#2f3a4a', dev: 'satoki0912', w: 1180, h: 720, featured: true, offline: true,
+      ja: { name: 'リアル宇宙探査', tag: '管制室から、月をめざす。', desc: '架空の宇宙機関の管制官として、打ち上げから月への航路、月面着陸までを指揮する本格派の3D宇宙探査ゲーム。本物の軌道力学で、地図のような表示を見ながら判断を重ねていきます。' },
+      en: { name: 'Real Space Exploration', tag: 'Fly to the Moon from mission control.', desc: 'Command a fictional space agency from launch, through the transfer to the Moon, to the lunar landing. Real orbital mechanics, read off map-style displays.' } },
+    { id: 'unko', kind: 'html', file: 'unko-tobashi.html', cat: 'games', icon: 'poop', tone: '#8a6a45', dev: 'satoki0912', w: 1100, h: 720, offline: true,
+      ja: { name: 'うんこ飛ばし選手権', tag: 'お腹をなぞって、宇宙のかなたへ。', desc: 'お腹をリズムよくグルグルなぞって、バナナうんこをどこまでも遠くへ。スタジアムから草原、月、太陽、銀河へと舞台が広がる飛距離ゲーム。スキン、パートナー、ランキングも。' },
+      en: { name: 'Poop Toss Championship', tag: 'Rub the belly, launch into space.', desc: 'Rub the belly in rhythm and send the banana poop as far as it can go: from the stadium to the meadow, the Moon, the Sun and the galaxies. Skins, partners and rankings included.' } },
+    { id: 'unkochef', kind: 'html', file: 'unko-chef.html', cat: 'games', icon: 'chef', tone: '#7d6a52', dev: 'satoki0912', w: 1100, h: 720, offline: true,
+      ja: { name: 'うんこシェフ', tag: '余ったので、よければどうぞ。', desc: '食べさせて、出して、鍋で混ぜて、盛りつけて。できあがった一皿をお隣さんにおすそわけする料理ゲーム。食材によって色が変わります。' },
+      en: { name: 'Poop Chef', tag: 'We had some left over — please enjoy.', desc: 'Feed, let it out, stir it in the pot, plate it up and share the dish with your neighbor. Colors change with the ingredients.' } },
+    { id: 'otobaco', kind: 'url', url: 'https://satoki0912.github.io/Otobako/', cat: 'music', icon: 'music', tone: '#56665f', dev: 'satoki0912', w: 1120, h: 700, offline: false,
+      ja: { name: 'おとばこ', tag: 'スケートの曲かけを、ひとつの箱で。', desc: 'スケーターごとに曲を割り当て、FPとSPを切り替えながら練習の曲かけができる音楽プレーヤー。プレイリストの並び替えや、指定した曲までの再生時間の表示にも対応。' },
+      en: { name: 'Otobaco', tag: 'Skating music in one box.', desc: 'A music player for skating practice: assign tracks to each skater and switch between FP and SP. Reorder playlists and see the running time up to any track.' } },
+    { id: 'paint', kind: 'builtin', cat: 'creative', icon: 'paint', tone: '#9b6b4f', dev: 'LUMEN', offline: true,
+      ja: { name: 'ペイント', tag: '描いて、そのまま貼る。', desc: 'ペン、マーカー、消しゴム、図形、塗りつぶし、テキスト、スポイト。描いた絵はピクチャに保存して、文書やプレゼンにそのまま使えます。' },
+      en: { name: 'Paint', tag: 'Draw it, drop it in.', desc: 'Pen, marker, eraser, shapes, fill, text and eyedropper. Save to Pictures and use your drawings straight away in Docs and Slides.' } },
+    { id: 'mines', kind: 'builtin', cat: 'games', icon: 'mines', tone: '#5b6470', dev: 'LUMEN', offline: true,
+      ja: { name: 'マインスイーパー', tag: '静かな集中の、定番。', desc: '初級・中級・上級の3段階。最初のマスは必ず安全。右クリックで旗、数字のマスのクリックでまとめて開けます。ベストタイムも記録。' },
+      en: { name: 'Minesweeper', tag: 'The classic, quietly focused.', desc: 'Beginner, intermediate and expert. Your first click is always safe. Right-click to flag, click a number to open its neighbors. Best times are kept.' } },
+    { id: 'sysmon', kind: 'builtin', cat: 'system', icon: 'sysmon', tone: '#4f5a57', dev: 'LUMEN', offline: true,
+      ja: { name: 'システムモニター', tag: 'LUMEN の中身を、見える化。', desc: '動いているアプリの一覧と終了、描画の滑らかさと負荷のリアルタイムグラフ、ファイルの種類ごとの容量、端末の情報をまとめて確認できます。' },
+      en: { name: 'System Monitor', tag: 'See inside LUMEN.', desc: 'Running apps (with End task), live graphs of smoothness and load, storage by file type, and device details in one place.' } },
+    { id: 'clock', kind: 'builtin', cat: 'tools', icon: 'clock', tone: '#6b5f52', dev: 'LUMEN', offline: true,
+      ja: { name: 'デザイン時計', tag: '時間を、置いておく。', desc: '落ち着いたデザインの時計を6種類から選べます。アナログ、細字のデジタル、ことばの時計、フリップ、リング、バウハウス。全画面にして置き時計にも。' },
+      en: { name: 'Design Clock', tag: 'A clock worth looking at.', desc: 'Six calm clock faces: analog, thin digital, word clock, flip, rings and Bauhaus. Go full screen and use it as a desk clock.' } }
+  ];
+  const CATS = ['games', 'tools', 'creative', 'music', 'system'];
+
+  const lang = () => (L.settings.get('lang') === 'en' ? 'en' : 'ja');
+  const userApps = () => L.settings.get('userApps') || [];
+  const meta = (id) => CATALOG.find((a) => a.id === id) || userApps().find((a) => a.id === id);
+  const nameOf = (m) => m.title || (m[lang()] || m.ja).name;
+  const installedList = () => L.settings.get('installed') || [];
+
+  /* ---------- window.storage shim for apps built as Claude artifacts ---------- */
+  function wrapHTML(html, id) {
+    const shim = `<script>(function(){if(window.storage)return;var P='lumen.app.${id}.',S=localStorage;window.storage={get:async function(k){var v=S.getItem(P+k);return v===null?null:{key:k,value:v,shared:false};},set:async function(k,v){S.setItem(P+k,v);return{key:k,value:v,shared:false};},delete:async function(k){S.removeItem(P+k);return{key:k,deleted:true,shared:false};},list:async function(p){p=p||'';var o=[];for(var i=0;i<S.length;i++){var x=S.key(i);if(x.indexOf(P+p)===0)o.push(x.slice(P.length));}return{keys:o,prefix:p,shared:false};}};})();<\/script>`;
+    const m = /<head[^>]*>/i.exec(html);
+    if (m) return html.slice(0, m.index + m[0].length) + shim + html.slice(m.index + m[0].length);
+    const d = /<!doctype[^>]*>/i.exec(html);
+    if (d) return html.slice(0, d.index + d[0].length) + shim + html.slice(d.index + d[0].length);
+    return shim + html;
+  }
+
+  /* ---------- runner for HTML / URL apps ---------- */
+  function registerWebApp(m) {
+    L.registerApp({
+      id: m.id, title: () => nameOf(m), icon: m.icon, glyph: m.glyph, tone: m.tone, pinned: false, w: m.w || 1000, h: m.h || 680, minW: 320, minH: 240, store: true,
+      async launch(win) {
+        win.setTitle(nameOf(m));
+        const frame = h('iframe.web-app', { allow: 'fullscreen; autoplay; clipboard-read; clipboard-write; gamepad; accelerometer; gyroscope; microphone; camera; screen-wake-lock', allowfullscreen: true });
+        win.body.appendChild(frame);
+        win.el.classList.add('webapp');
+        let url = m.url;
+        if (m.kind !== 'url') {
+          const html = await L.db.get('app:' + m.id).catch(() => null);
+          if (!html) { frame.remove(); win.body.appendChild(h('div.st-missing', null, h('p', { text: L.t('st_missing') }), h('button.btn.primary', { text: 'Prism', onclick: () => { L.wm.launch('store', { app: m.id }); win.close(); } }))); return; }
+          url = URL.createObjectURL(new Blob([wrapHTML(html, m.id)], { type: 'text/html' }));
+          win.cleanup.push(() => URL.revokeObjectURL(url));
+        }
+        frame.src = url;
+        // focus the frame so keyboard games work immediately
+        frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (e) {} });
+        win.onFocus = () => setTimeout(() => { try { frame.contentWindow.focus(); } catch (e) {} }, 0);
+      }
+    });
+  }
+
+  /* ---------- install management ---------- */
+  const S = (L.store = {
+    catalog: CATALOG, meta,
+    isInstalled: (id) => installedList().includes(id),
+    canUninstall: (id) => !!meta(id),
+    async install(id, opts = {}) {
+      const m = meta(id); if (!m) return false;
+      if (m.kind === 'html') {
+        let html = opts.html || null;
+        if (!html) {
+          try {
+            const r = await fetch(m.file + '?t=' + Date.now(), { cache: 'no-store' });
+            if (r.ok) { const t = await r.text(); if (/<html|<body|<script|<canvas|<div/i.test(t)) html = t; }
+          } catch (e) {}
+        }
+        if (!html) {
+          const ok = await L.choose(L.t('st_needFile'), L.t('st_needFileBody', { name: nameOf(m), file: m.file }), [{ label: L.t('cancel'), value: false }, { label: L.t('st_choose'), value: true, primary: true }]);
+          if (!ok) return false;
+          const [f] = await L.pickLocalFiles('.html,.htm,text/html', false); if (!f) return false;
+          html = await L.readFile(f);
+        }
+        await L.db.set('app:' + id, html);
+      }
+      if (m.kind !== 'builtin' && !L.apps[id]) registerWebApp(m);
+      if (!S.isInstalled(id)) L.settings.set('installed', [...installedList(), id]);
+      L.emit('apps'); L.emit('wm');
+      L.toast(L.t('st_installedMsg', { name: nameOf(m) }));
+      return true;
+    },
+    async uninstall(id) {
+      const m = meta(id); if (!m) return;
+      if (!(await L.confirm(L.t('st_uninstallQ', { name: nameOf(m) }), L.t('st_uninstallB'), L.t('uninstall'), true))) return;
+      for (const w of L.wm.byApp(id)) await L.wm.close(w, true);
+      L.settings.set('installed', installedList().filter((x) => x !== id));
+      if (m.kind !== 'builtin') { await L.db.del('app:' + id).catch(() => {}); if (m.kind !== 'url' || m.custom) delete L.apps[id]; }
+      if (m.custom) L.settings.set('userApps', userApps().filter((a) => a.id !== id));
+      const p = L.settings.get('pinned'); if (p && p.includes(id)) L.settings.set('pinned', p.filter((x) => x !== id));
+      L.emit('apps'); L.emit('wm'); L.toast(L.t('st_uninstalled'));
+    },
+    async refresh(id) {
+      const m = meta(id); if (!m || m.kind !== 'html' || m.custom) return;
+      try { const r = await fetch(m.file + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; await L.db.set('app:' + id, await r.text()); L.toast(L.t('st_updated')); }
+      catch (e) { L.toast(L.t('st_notFound')); }
+    }
+  });
+  // register installed web apps at startup
+  CATALOG.concat(userApps()).forEach((m) => { if (m.kind !== 'builtin' && installedList().includes(m.id)) registerWebApp(m); });
+
+  /* ---------- Prism UI ---------- */
+  L.registerApp({
+    id: 'store', icon: 'store', tone: '#6e5d47', single: true, w: 1000, h: 660, minW: 620, minH: 420,
+    launch(win, args) {
+      let view = args.app ? { page: 'detail', id: args.app } : { page: 'discover' };
+      const history = [];
+      const nav = h('div.st-nav');
+      const main = h('div.st-main');
+      win.body.appendChild(h('div.st', null, nav, main));
+      const go = (v) => { history.push(view); view = v; render(); };
+      win.onArgs = (a) => a.app && go({ page: 'detail', id: a.app });
+
+      const navItems = [['discover', 'star'], ...CATS.map((c) => ['cat:' + c, { games: 'mines', tools: 'clock', creative: 'paint', music: 'music', system: 'sysmon' }[c]]), ['installed', 'download']];
+      function drawNav() {
+        nav.innerHTML = '';
+        nav.appendChild(h('div.st-brand', null, h('div.st-mark', { html: L.icons.store }), h('span', { text: 'PRISM' })));
+        navItems.forEach(([k, icon]) => {
+          const label = k.startsWith('cat:') ? L.t('st_' + k.slice(4)) : L.t('st_' + k);
+          const on = view.page === k || (view.page === 'cat' && 'cat:' + view.cat === k);
+          nav.appendChild(h('button.set-link', { class: on ? 'on' : '', onclick: () => go(k.startsWith('cat:') ? { page: 'cat', cat: k.slice(4) } : { page: k }) }, L.icon(icon), h('span', { text: label })));
+        });
+        nav.appendChild(h('div', { style: { flex: 1 } }));
+        nav.appendChild(h('button.set-link', { onclick: addCustom }, L.icon('plus'), h('span', { text: L.t('st_add') })));
+      }
+
+      function actionBtn(m, big) {
+        const inst = S.isInstalled(m.id);
+        const b = h('button.st-get' + (big ? '.big' : ''), { class: inst ? 'open' : '', text: inst ? L.t('st_open') : L.t('st_get') });
+        b.onclick = async (e) => {
+          e.stopPropagation();
+          if (S.isInstalled(m.id)) return L.wm.launch(m.id);
+          b.disabled = true; b.classList.add('busy'); b.textContent = L.t('st_installing');
+          await new Promise((r) => setTimeout(r, 650));
+          const ok = await S.install(m.id);
+          b.disabled = false; b.classList.remove('busy');
+          b.textContent = ok ? L.t('st_open') : L.t('st_get'); b.classList.toggle('open', ok);
+        };
+        return b;
+      }
+      const tile = (m, size) => L.appTile({ id: m.id, icon: m.icon, tone: m.tone, glyph: m.glyph, title: nameOf(m) }, size);
+      function card(m) {
+        const t = m[lang()] || m.ja || {};
+        return h('div.st-card', { onclick: () => go({ page: 'detail', id: m.id }) },
+          tile(m, 54), h('div.st-card-t', null, h('div.nm', { text: nameOf(m) }), h('div.label', { text: t.tag || (m.custom ? L.t('st_custom') : '') })), actionBtn(m));
+      }
+      const section = (title, list) => list.length ? h('section.st-sec', null, h('h3', { text: title }), h('div.st-grid', null, list.map(card))) : null;
+
+      function render() {
+        drawNav(); main.innerHTML = ''; main.scrollTop = 0;
+        const back = history.length ? h('button.ibtn.st-back', { html: L.icons.back, onclick: () => { view = history.pop(); render(); } }) : null;
+        if (view.page === 'discover') {
+          const f = CATALOG.find((a) => a.featured) || CATALOG[0]; const t = f[lang()];
+          main.append(
+            h('div.st-hero', { style: { background: `radial-gradient(120% 140% at 85% 10%, ${f.tone}, #14181f 70%)` }, onclick: () => go({ page: 'detail', id: f.id }) },
+              h('div.st-hero-t', null, h('div.st-kicker', { text: L.t('st_today') }), h('h2', { text: t.name }), h('p', { text: t.tag }), actionBtn(f, true)),
+              h('div.st-hero-art', { html: L.icons[f.icon] }), h('div.st-stars')),
+            section(L.t('st_myApps'), CATALOG.filter((a) => a.dev !== 'LUMEN')),
+            section(L.t('st_lumenApps'), CATALOG.filter((a) => a.dev === 'LUMEN')),
+            section(L.t('st_custom'), userApps()));
+        } else if (view.page === 'cat') {
+          main.append(h('h2.st-title', { text: L.t('st_' + view.cat) }), h('div.st-grid', null, CATALOG.filter((a) => a.cat === view.cat).map(card)));
+        } else if (view.page === 'installed') {
+          const list = installedList().map(meta).filter(Boolean);
+          main.append(h('h2.st-title', { text: L.t('st_installed') }));
+          if (!list.length) main.appendChild(h('div.st-empty', { text: L.t('st_empty') }));
+          list.forEach((m) => main.appendChild(h('div.st-row', null, tile(m, 40), h('div.st-card-t', null, h('div.nm', { text: nameOf(m) }), h('div.label', { text: m.dev || '' })),
+            m.kind === 'html' && !m.custom ? h('button.btn', { text: L.t('st_update'), onclick: () => S.refresh(m.id) }) : null,
+            h('button.btn', { text: L.t('uninstall'), onclick: async () => { await S.uninstall(m.id); render(); } }), actionBtn(m))));
+        } else if (view.page === 'detail') {
+          const m = meta(view.id); if (!m) { view = { page: 'discover' }; return render(); }
+          const t = m[lang()] || {};
+          const inst = S.isInstalled(m.id);
+          main.append(back || '',
+            h('div.st-detail', null,
+              h('div.st-dhead', null, tile(m, 96), h('div', null, h('h2', { text: nameOf(m) }), h('div.muted', { text: t.tag || '' }),
+                h('div.st-dbtns', null, actionBtn(m, true), inst ? h('button.btn', { text: L.t('uninstall'), onclick: async () => { await S.uninstall(m.id); render(); } }) : null,
+                  inst && L.apps[m.id] ? h('button.btn', { text: L.isPinned(m.id) ? L.t('unpin') : L.t('pin'), onclick: () => { L.togglePin(m.id); render(); } }) : null))),
+              h('div.st-banner', { style: { background: `linear-gradient(135deg, ${m.tone}, #1b1a18)` } }, h('div', { html: L.icons[m.icon] || '' })),
+              t.desc ? h('p.st-desc', { text: t.desc }) : null,
+              h('div.st-info', null,
+                info(L.t('st_dev'), m.dev || '—'),
+                info(L.t('st_cat'), m.cat ? L.t('st_' + m.cat) : '—'),
+                info(L.t('st_source'), m.kind === 'builtin' ? L.t('st_builtin') : m.kind === 'url' ? L.t('st_web') : L.t('st_htmlFile')),
+                info(L.t('st_offline'), m.offline ? L.t('st_yes') : L.t('st_needsNet')))));
+        }
+      }
+      const info = (k, v) => h('div', null, h('div.label', { text: k }), h('div', { text: v }));
+
+      async function addCustom() {
+        const tones = ['#5b6470', '#56665f', '#8a6a45', '#9b6b4f', '#6c5a86', '#2f3a4a', '#7a3e3e', '#4f6a8a'];
+        const r = await L.modal((box, done) => {
+          let tone = tones[0], src = 'file', file = null;
+          const name = h('input.field', { placeholder: L.t('st_name'), autofocus: true });
+          const letter = h('input.field', { maxlength: 2, style: { width: '70px' } });
+          const url = h('input.field.hidden', { placeholder: 'https://' });
+          const fileBtn = h('button.btn', { text: L.t('st_choose') });
+          const fileName = h('span.label');
+          fileBtn.onclick = async () => { const [f] = await L.pickLocalFiles('.html,.htm,text/html', false); if (f) { file = f; fileName.textContent = f.name; if (!name.value) name.value = f.name.replace(/\.html?$/i, ''); } };
+          const fileRow = h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } }, fileBtn, fileName);
+          const seg = h('div.seg', null, ['file', 'url'].map((v) => h('button', { class: v === src ? 'on' : '', text: L.t(v === 'file' ? 'st_fromFile' : 'st_fromUrl'), onclick: (e) => { src = v; seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === e.target)); url.classList.toggle('hidden', v !== 'url'); fileRow.classList.toggle('hidden', v !== 'file'); } })));
+          const sw = h('div', { style: { display: 'flex', gap: '8px' } }, tones.map((c) => { const i = h('button.st-tone', { style: { background: c }, class: c === tone ? 'on' : '', onclick: () => { tone = c; sw.querySelectorAll('.st-tone').forEach((x) => x.classList.toggle('on', x === i)); } }); return i; }));
+          const err = h('div.form-error');
+          const row = (label, el) => h('div', { style: { display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px' } }, h('span.label', { text: label }), el);
+          box.append(h('h3', { text: L.t('st_addTitle') }), h('p', { text: L.t('st_addBody') }),
+            row(L.t('st_name'), name), row(L.t('st_from'), h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, seg, fileRow, url)),
+            row(L.t('st_letter'), letter), row(L.t('st_color'), sw), err,
+            h('div.actions', null, h('button.btn', { text: L.t('cancel'), onclick: () => done(null) }), h('button.btn.primary', { text: L.t('st_add2'), onclick: async () => {
+              if (!name.value.trim()) return name.focus();
+              if (src === 'file' && !file) { err.textContent = L.t('st_needFile'); return; }
+              if (src === 'url' && !/^https?:\/\//.test(url.value.trim())) { err.textContent = 'URL'; return url.focus(); }
+              done({ name: name.value.trim(), letter: letter.value.trim(), tone, src, url: url.value.trim(), html: file ? await L.readFile(file) : null });
+            } })));
+        }, { wide: true });
+        if (!r) return;
+        const id = 'u_' + L.uid();
+        const m = { id, custom: true, kind: r.src === 'url' ? 'url' : 'html', url: r.url, title: r.name, glyph: r.letter || r.name.slice(0, 1), tone: r.tone, dev: (L.settings.get('user') || {}).name || '', offline: r.src !== 'url' };
+        L.settings.set('userApps', [...userApps(), m]);
+        await S.install(id, { html: r.html });
+        render();
+      }
+
+      win.cleanup.push(L.on('apps', () => !win.closed && render()));
+      win.cleanup.push(L.on('settings', (c) => 'pinned' in c && !win.closed && render()));
+      render();
+    }
+  });
+})();
+
+</script>
+  <script>
 /* LUMEN OS — shell: boot, setup, lock screen, desktop, taskbar, start menu */
 (function () {
   'use strict';
@@ -3662,7 +4670,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
       searchPh: 'アプリやファイルを検索', apps: 'アプリ', recent: '最近のファイル', noRecent: '最近使ったファイルはありません', results: '検索結果', noResults: '見つかりませんでした',
       lockNow: 'ロック', restart: '再起動', themeToggle: '外観を切り替え', newWindow: '新しいウィンドウ', closeAll: 'すべて閉じる',
       newFolder: '新しいフォルダ', newDoc: '新しい文書', newSlides: '新しいプレゼン', newSheet: '新しい表', changeWp: '壁紙を変更', displaySettings: '表示の設定', toTrash: 'ゴミ箱へ移動', renameFail: 'その名前は使えません',
-      folderName: 'フォルダ名', newName: '新しい名前', installed: 'インストールしました'
+      folderName: 'フォルダ名', newName: '新しい名前', installed: 'インストールしました', pin: 'タスクバーにピン留め', unpin: 'タスクバーから外す', uninstall: 'アンインストール'
     },
     en: {
       welcome: 'Welcome to LUMEN OS', welcomeBody: 'A quiet place to work.\nLet’s set a few things up first.', start: 'Get started',
@@ -3676,7 +4684,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
       searchPh: 'Search apps and files', apps: 'Apps', recent: 'Recent', noRecent: 'No recent files', results: 'Results', noResults: 'Nothing found',
       lockNow: 'Lock', restart: 'Restart', themeToggle: 'Toggle appearance', newWindow: 'New window', closeAll: 'Close all',
       newFolder: 'New folder', newDoc: 'New document', newSlides: 'New presentation', newSheet: 'New spreadsheet', changeWp: 'Change wallpaper', displaySettings: 'Display settings', toTrash: 'Move to Trash', renameFail: 'That name can’t be used',
-      folderName: 'Folder name', newName: 'New name', installed: 'Installed'
+      folderName: 'Folder name', newName: 'New name', installed: 'Installed', pin: 'Pin to taskbar', unpin: 'Unpin from taskbar', uninstall: 'Uninstall'
     }
   });
 
@@ -3965,7 +4973,20 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
   }
 
   /* ---------- taskbar ---------- */
-  const PINNED = ['files', 'browser', 'docs', 'slides', 'sheets', 'settings'];
+  const CORE = ['files', 'browser', 'docs', 'slides', 'sheets', 'settings', 'store'];
+  const DEFAULT_PINNED = ['files', 'browser', 'docs', 'slides', 'sheets', 'store', 'settings'];
+  const available = (id) => !!L.apps[id] && (CORE.includes(id) || (L.store && L.store.isInstalled(id)));
+  L.pinned = () => (L.settings.get('pinned') || DEFAULT_PINNED).filter(available);
+  L.startApps = () => [...CORE, ...Object.keys(L.apps).filter((id) => !CORE.includes(id) && L.store && L.store.isInstalled(id))].filter(available);
+  L.isPinned = (id) => L.pinned().includes(id);
+  L.togglePin = (id) => {
+    const p = (L.settings.get('pinned') || DEFAULT_PINNED).slice(); const i = p.indexOf(id);
+    i >= 0 ? p.splice(i, 1) : p.push(id); L.settings.set('pinned', p); L.emit('wm');
+  };
+  L.appMenuItems = (id) => [
+    { label: L.isPinned(id) ? L.t('unpin') : L.t('pin'), icon: 'star', action: () => L.togglePin(id) },
+    L.store && L.store.canUninstall(id) ? { label: L.t('uninstall'), icon: 'trash', danger: true, action: () => L.store.uninstall(id) } : null
+  ];
   function buildTaskbar() {
     const startBtn = h('button.tb-start', { html: L.icons.logo, 'data-tip': 'LUMEN', onclick: () => togglePopover('start', startBtn) });
     taskApps = h('div.tb-apps');
@@ -3981,7 +5002,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
   function renderTaskApps() {
     if (!taskApps) return;
     const wins = L.wm.list(); const act = L.wm.active();
-    const ids = PINNED.slice();
+    const ids = L.pinned();
     wins.forEach((w) => { if (!ids.includes(w.app.id)) ids.push(w.app.id); });
     taskApps.innerHTML = '';
     ids.forEach((id) => {
@@ -3996,7 +5017,8 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
           ...mine.map((w) => ({ label: w.title || L.appName(id), action: () => L.wm.focus(w) })),
           mine.length ? '-' : null,
           { label: L.t('newWindow'), icon: 'plus', action: () => L.wm.launch(id, { forceNew: true }) },
-          mine.length ? { label: L.t('closeAll'), icon: 'close', action: () => mine.forEach((w) => L.wm.close(w)) } : null
+          mine.length ? { label: L.t('closeAll'), icon: 'close', action: () => mine.forEach((w) => L.wm.close(w)) } : null,
+          '-', ...L.appMenuItems(id)
         ], { anchor: b, above: true });
       });
       taskApps.appendChild(b);
@@ -4026,7 +5048,11 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
     const go = (fn) => { closePopover(); fn(); };
     const renderDefault = () => {
       content.innerHTML = '';
-      const grid = h('div.start-apps', null, PINNED.map((id) => h('button.start-app', { onclick: () => go(() => L.wm.launch(id)) }, L.appTile(L.apps[id]), h('span', { text: L.appName(id) }))));
+      const grid = h('div.start-apps', null, L.startApps().map((id) => {
+        const b = h('button.start-app', { onclick: () => go(() => L.wm.launch(id)) }, L.appTile(L.apps[id]), h('span', { text: L.appName(id) }));
+        b.addEventListener('contextmenu', (e) => { e.preventDefault(); L.menu(e.clientX, e.clientY, L.appMenuItems(id)); });
+        return b;
+      }));
       const rec = L.vfs.recent(4);
       const recBox = h('div.start-recent', null, rec.length ? rec.map((n) => fileRow(n, go)) : h('div.start-empty', { text: L.t('noRecent') }));
       content.append(h('h4', { text: L.t('apps') }), grid, h('h4', { text: L.t('recent') }), recBox);
@@ -4034,7 +5060,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-r
     const results = [];
     const renderSearch = (s) => {
       content.innerHTML = ''; results.length = 0;
-      const apps = PINNED.filter((id) => L.appName(id).toLowerCase().includes(s.toLowerCase()) || id.includes(s.toLowerCase()));
+      const apps = L.startApps().filter((id) => L.appName(id).toLowerCase().includes(s.toLowerCase()) || id.includes(s.toLowerCase()));
       const files = L.vfs.search(s, 6);
       const box = h('div.start-recent');
       apps.forEach((id) => { const r = h('button.start-row', { onclick: () => go(() => L.wm.launch(id)) }, L.appTile(L.apps[id], 26), h('span.nm', { text: L.appName(id) }), h('span.sub', { text: L.t('apps') })); results.push(r); box.appendChild(r); });
