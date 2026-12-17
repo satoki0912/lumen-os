@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LUMEN OS</title>
+  <meta name="description" content="LUMEN OS — a calm, minimal desktop that runs in your browser.">
+  <meta name="theme-color" content="#e4e2dd">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LUMEN OS">
+  <link rel="stylesheet" href="css/lumen.css">
+  <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/office.css">
+  <script>
+    /* apply theme before first paint to avoid a flash */
+    try {
+      var s = JSON.parse(localStorage.getItem('lumen.settings') || '{}');
+      var t = s.theme || 'light';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <noscript>LUMEN OS を使うには JavaScript を有効にしてください。 / Please enable JavaScript to use LUMEN OS.</noscript>
+  <script src="js/core.js"></script>
+  <script src="js/vfs.js"></script>
+  <script src="js/wm.js"></script>
+  <script src="js/docctl.js"></script>
+  <script src="js/apps/settings.js"></script>
+  <script src="js/apps/files.js"></script>
+  <script src="js/apps/browser.js"></script>
+  <script src="js/apps/docs.js"></script>
+  <script src="js/apps/slides.js"></script>
+  <script src="js/apps/sheets.js"></script>
+  <script src="js/shell.js"></script>
+</body>
+</html>
